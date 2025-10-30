@@ -1,0 +1,27 @@
+<script>
+(function() {
+  var sessionId = sessionStorage.getItem('session_id');
+  var now = Date.now();
+  
+  // Create new session if none exists
+  if (!sessionId) {
+    sessionId = 'session_' + now;
+    sessionStorage.setItem('session_id', sessionId);
+    sessionStorage.setItem('page_count_' + sessionId, '0');
+  }
+  
+  // Increment page count for this session
+  var pageCount = parseInt(sessionStorage.getItem('page_count_' + sessionId)) || 0;
+  pageCount++;
+  sessionStorage.setItem('page_count_' + sessionId, pageCount);
+  
+  // Fire event when user hits 7+ pages in this session
+  if (pageCount >= 7) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'highly_engaged_visitor',
+      pages_viewed: pageCount
+    });
+  }
+})();
+</script>
